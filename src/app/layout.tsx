@@ -36,16 +36,8 @@ export default function RootLayout({
             </a>
             <div className="flex items-center gap-3">
               <Show when="signed-out">
-                <SignInButton>
-                  <button className="text-sm px-3 py-1.5 rounded-md hover:bg-black/[.04] dark:hover:bg-white/[.06]">
-                    Sign in
-                  </button>
-                </SignInButton>
-                <SignUpButton>
-                  <button className="text-sm px-3 py-1.5 rounded-md bg-foreground text-background hover:opacity-90">
-                    Sign up
-                  </button>
-                </SignUpButton>
+                <SignInButton mode="modal"><button className="text-sm px-3 py-1.5 rounded-md hover:bg-black/[.04] dark:hover:bg-white/[.06]">Sign in</button></SignInButton>
+                <SignUpButton mode="modal"><button className="text-sm px-3 py-1.5 rounded-md bg-foreground text-background hover:opacity-90">Sign up</button></SignUpButton>
               </Show>
               <Show when="signed-in">
                 <UserButton />
