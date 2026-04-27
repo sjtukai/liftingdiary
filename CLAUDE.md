@@ -2,6 +2,15 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## IMPORTANT: Consult `/docs` First
+
+**Before generating or modifying any code, Claude Code MUST ALWAYS first read the relevant documentation file(s) in the `/docs` directory at the repository root.** These files are the source of truth for project conventions, design decisions, and implementation guidelines.
+
+- Always check `/docs` for a file matching the domain of the task (e.g. `ui.md` for UI/component work) before writing code.
+- If multiple docs apply, read all relevant ones.
+- If no matching doc exists, proceed based on the rest of this file and existing code conventions — but mention which `/docs` topic would have been useful so it can be added later.
+- Treat `/docs` guidance as overriding general defaults whenever there is a conflict.
+
 ## Commands
 
 ```bash
