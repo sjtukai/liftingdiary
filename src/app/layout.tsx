@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ClerkProvider, SignInButton, SignUpButton, Show, UserButton } from "@clerk/nextjs";
+import Link from "next/link";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -31,9 +32,9 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <ClerkProvider>
           <header className="flex justify-between items-center gap-2 p-4 border-b border-black/10 dark:border-white/10">
-            <a href="/" className="text-lg font-semibold tracking-tight">
+            <Link href="/" className="text-lg font-semibold tracking-tight">
               Lifting Diary
-            </a>
+            </Link>
             <div className="flex items-center gap-3">
               <Show when="signed-out">
                 <SignInButton mode="modal"><button className="text-sm px-3 py-1.5 rounded-md hover:bg-black/[.04] dark:hover:bg-white/[.06]">Sign in</button></SignInButton>
