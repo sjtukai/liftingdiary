@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { format, isValid, parseISO } from "date-fns";
 
+import { buttonVariants } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -55,8 +57,14 @@ export default async function DashboardPage({
 
           {workouts.length === 0 ? (
             <Card>
-              <CardContent className="py-6 text-sm text-muted-foreground">
-                No workouts logged for this day.
+              <CardContent className="py-6 flex flex-col items-start gap-4 text-sm text-muted-foreground">
+                <p>No workouts logged for this day.</p>
+                <Link
+                  href="/dashboard/workout/new"
+                  className={buttonVariants()}
+                >
+                  Create workout
+                </Link>
               </CardContent>
             </Card>
           ) : (

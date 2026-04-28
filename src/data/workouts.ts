@@ -7,6 +7,22 @@ import { startOfDay, endOfDay } from "date-fns";
 import { db } from "@/db";
 import { sets, workoutExercises, workouts } from "@/db/schema";
 
+export async function createWorkout(input: { name: string; startedAt: Date }) {
+  const { userId } = await auth();
+  if (!userId) throw new Error("Unauthorized");
+
+  const [row] = await db
+    .insert(workouts)
+    .values({
+      name: input.name,
+      startedAt: input.startedAt,
+      userId,
+    })
+    .returning();
+
+  return row;
+}
+
 export type WorkoutForDay = {
   id: string;
   name: string;
