@@ -1,0 +1,2 @@
+- [CLAUDE.md docs-list section header](section_header.md) — actual header is `## Code Generation Guidelines`, not what prompts sometimes claim
+- [/docs list formatting convention](formatting_convention.md) — `- /docs/name.md`, topical ordering (not alphabetical)

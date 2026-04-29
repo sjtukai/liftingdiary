@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## IMPORTANT: Consult `/docs` First
+## Code Generation Guidelines
 
 **Before generating or modifying any code, Claude Code MUST ALWAYS first read the relevant documentation file(s) in the `/docs` directory at the repository root.** These files are the source of truth for project conventions, design decisions, and implementation guidelines.
 
@@ -13,8 +13,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - /docs/ui.md
 - /docs/auth.md
+- /docs/routing.md
 - /docs/data-fetching.md
 - /docs/data-mutations.md
+- /docs/server-components.md
 
 ## Commands
 

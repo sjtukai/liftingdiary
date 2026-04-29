@@ -31,6 +31,40 @@ export type WorkoutForDay = {
   setCount: number;
 };
 
+export async function getWorkoutById(id: string) {
+  const { userId } = await auth();
+  if (!userId) throw new Error("Unauthorized");
+
+  const [row] = await db
+    .select()
+    .from(workouts)
+    .where(and(eq(workouts.id, id), eq(workouts.userId, userId)));
+
+  if (!row) throw new Error("Workout not found");
+  return row;
+}
+
+export async function updateWorkout(input: {
+  id: string;
+  name?: string;
+  startedAt?: Date;
+}) {
+  const { userId } = await auth();
+  if (!userId) throw new Error("Unauthorized");
+
+  const [row] = await db
+    .update(workouts)
+    .set({
+      ...(input.name !== undefined && { name: input.name }),
+      ...(input.startedAt !== undefined && { startedAt: input.startedAt }),
+    })
+    .where(and(eq(workouts.id, input.id), eq(workouts.userId, userId)))
+    .returning();
+
+  if (!row) throw new Error("Workout not found");
+  return row;
+}
+
 export async function getMyWorkoutsForDate(
   date: Date
 ): Promise<WorkoutForDay[]> {
