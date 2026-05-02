@@ -72,17 +72,23 @@ export default async function DashboardPage({
           ) : (
             <div className="flex flex-col gap-3">
               {workouts.map((workout) => (
-                <Card key={workout.id}>
-                  <CardHeader>
-                    <CardTitle>{workout.name}</CardTitle>
-                    <CardDescription>
-                      Started at {formatTime(workout.startedAt)}
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent className="text-sm text-muted-foreground">
-                    {workout.exerciseCount} exercises · {workout.setCount} sets
-                  </CardContent>
-                </Card>
+                <Link
+                  key={workout.id}
+                  href={`/dashboard/workout/${workout.id}`}
+                  className="rounded-xl transition-colors hover:bg-muted/50"
+                >
+                  <Card>
+                    <CardHeader>
+                      <CardTitle>{workout.name}</CardTitle>
+                      <CardDescription>
+                        Started at {formatTime(workout.startedAt)}
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent className="text-sm text-muted-foreground">
+                      {workout.exerciseCount} exercises · {workout.setCount} sets
+                    </CardContent>
+                  </Card>
+                </Link>
               ))}
             </div>
           )}

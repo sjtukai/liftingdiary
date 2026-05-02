@@ -40,7 +40,7 @@ export function EditWorkoutForm({ workout }: EditWorkoutFormProps) {
           name,
           startedAt: new Date(startedAt),
         });
-        router.push("/dashboard");
+        router.push(`/dashboard/workout/${workout.id}`);
       } catch (err) {
         setError(err instanceof Error ? err.message : "Something went wrong");
       }
