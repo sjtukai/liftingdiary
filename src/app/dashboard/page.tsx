@@ -51,20 +51,22 @@ export default async function DashboardPage({
         </div>
 
         <section className="flex flex-col gap-3">
-          <h2 className="text-base font-semibold">
-            Workouts on {formatDate(selectedDate)}
-          </h2>
+          <div className="flex items-center justify-between">
+            <h2 className="text-base font-semibold">
+              Workouts on {formatDate(selectedDate)}
+            </h2>
+            <Link
+              href="/dashboard/workout/new"
+              className={buttonVariants()}
+            >
+              Log new workout
+            </Link>
+          </div>
 
           {workouts.length === 0 ? (
             <Card>
-              <CardContent className="py-6 flex flex-col items-start gap-4 text-sm text-muted-foreground">
+              <CardContent className="py-6 text-sm text-muted-foreground">
                 <p>No workouts logged for this day.</p>
-                <Link
-                  href="/dashboard/workout/new"
-                  className={buttonVariants()}
-                >
-                  Create workout
-                </Link>
               </CardContent>
             </Card>
           ) : (
